@@ -5,15 +5,19 @@
 
 /* --- CSS Custom Properties --- */
 :root {
-  --blue-deep: #0f1a3a;
-  --blue-navy: #16234a;
-  --blue-mid: #1c3060;
+  --blue-powder: #d5e4f0;
+  --blue-light: #c0d3e6;
+  --blue-mid: #8aafcc;
+  --blue-deep: #4a7695;
+  --blue-navy: #355670;
   --gold: #c9a96e;
-  --gold-glow: rgba(201, 169, 110, 0.3);
-  --gold-soft: rgba(201, 169, 110, 0.12);
-  --cream: #f5f0e8;
-  --cream-muted: #c5bfb5;
-  --cream-dim: rgba(245, 240, 232, 0.6);
+  --gold-glow: rgba(201, 169, 110, 0.28);
+  --gold-soft: rgba(201, 169, 110, 0.1);
+  --cream: #faf8f3;
+  --cream-muted: #6b8290;
+  --cream-dim: rgba(72, 99, 114, 0.45);
+  --text-dark: #364f5e;
+  --text-ink: #2c3e4c;
   --font-heading: 'Playfair Display', 'Times New Roman', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --max-width: 1200px;
@@ -37,8 +41,8 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--blue-deep);
-  color: var(--cream);
+  background-color: var(--blue-powder);
+  color: var(--text-dark);
   line-height: 1.7;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -95,7 +99,7 @@ a {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at 30% 50%, var(--blue-mid) 0%, var(--blue-deep) 70%);
+  background: radial-gradient(ellipse at 30% 50%, #e2edf7 0%, var(--blue-powder) 50%, var(--blue-light) 100%);
 }
 
 #particles {
@@ -127,10 +131,11 @@ a {
   font-family: var(--font-heading);
   font-size: clamp(3.2rem, 7vw, 6rem);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--blue-navy);
   line-height: 1.05;
   letter-spacing: 2px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.2rem;
+  text-shadow: 1px 1px 0 rgba(201, 169, 110, 0.25);
 }
 
 .hero-tagline {
@@ -138,8 +143,8 @@ a {
   font-style: italic;
   font-size: clamp(1.2rem, 2.5vw, 1.6rem);
   color: var(--gold);
-  opacity: 0.85;
   letter-spacing: 3px;
+  font-weight: 500;
 }
 
 .hero-divider {
@@ -147,14 +152,14 @@ a {
   height: 2px;
   background: var(--gold);
   margin: 1.5rem 0;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 .hero-subtitle {
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 1.5vw, 1.1rem);
   color: var(--cream-muted);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.5px;
 }
 
@@ -168,21 +173,21 @@ a {
 .hero-photo-frame {
   position: relative;
   transform: rotate(2deg);
-  padding: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
   box-shadow:
-    0 0 30px var(--gold-glow),
-    0 20px 60px rgba(0, 0, 0, 0.4);
+    0 0 35px var(--gold-glow),
+    0 20px 60px rgba(53, 86, 112, 0.25);
   transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
 .hero-photo-frame:hover {
   transform: rotate(1deg) scale(1.02);
   box-shadow:
-    0 0 50px var(--gold-glow),
-    0 30px 80px rgba(0, 0, 0, 0.5);
+    0 0 55px var(--gold-glow),
+    0 30px 80px rgba(53, 86, 112, 0.35);
 }
 
 .hero-photo {
@@ -222,14 +227,14 @@ a {
    About Section
    ============================================ */
 #about {
-  background-color: var(--blue-navy);
+  background-color: var(--blue-light);
   background-image:
     repeating-linear-gradient(
       0deg,
       transparent,
       transparent 2px,
-      rgba(255, 255, 255, 0.008) 2px,
-      rgba(255, 255, 255, 0.008) 4px
+      rgba(255, 255, 255, 0.15) 2px,
+      rgba(255, 255, 255, 0.15) 4px
     );
   padding: var(--section-padding);
 }
@@ -290,15 +295,16 @@ a {
 
 .about-paragraph {
   font-size: 1.05rem;
-  color: var(--cream-muted);
+  color: var(--text-ink);
   margin-bottom: 1.2rem;
   line-height: 1.85;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .about-paragraph em {
   font-style: italic;
-  color: var(--cream);
+  color: var(--blue-navy);
+  font-weight: 500;
 }
 
 .about-paragraph:last-child {
@@ -309,7 +315,7 @@ a {
    Music Section
    ============================================ */
 #music {
-  background-color: var(--blue-deep);
+  background-color: var(--blue-powder);
   padding: var(--section-padding);
 }
 
@@ -326,10 +332,13 @@ a {
 }
 
 .album-card {
-  background: var(--blue-navy);
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
   padding: 1.5rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--gold);
+  box-shadow:
+    0 4px 20px rgba(53, 86, 112, 0.1);
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease,
@@ -341,8 +350,8 @@ a {
   transform: translateY(-8px);
   border-color: var(--gold);
   box-shadow:
-    0 0 25px var(--gold-glow),
-    0 16px 48px rgba(0, 0, 0, 0.35);
+    0 0 30px var(--gold-glow),
+    0 16px 48px rgba(53, 86, 112, 0.2);
 }
 
 .album-cover-wrapper {
@@ -398,7 +407,7 @@ a {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--cream);
+  color: var(--text-ink);
   margin-bottom: 0.3rem;
 }
 
@@ -413,7 +422,7 @@ a {
    Connect Section
    ============================================ */
 #connect {
-  background-color: var(--blue-navy);
+  background-color: var(--blue-light);
   padding: var(--section-padding);
 }
 
@@ -437,9 +446,10 @@ a {
   justify-content: center;
   width: 64px;
   height: 64px;
-  border: 1.5px solid var(--gold);
+  border: 2px solid var(--gold);
   border-radius: 12px;
-  color: var(--cream-muted);
+  color: var(--blue-deep);
+  background: rgba(255, 255, 255, 0.5);
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -451,9 +461,9 @@ a {
 .social-badge:hover {
   transform: scale(1.15);
   border-color: var(--gold);
-  box-shadow: 0 0 20px var(--gold-glow);
-  color: var(--gold);
-  background-color: var(--gold-soft);
+  box-shadow: 0 0 25px var(--gold-glow);
+  color: var(--blue-navy);
+  background-color: rgba(201, 169, 110, 0.15);
 }
 
 .social-icon {
@@ -466,7 +476,7 @@ a {
    Footer
    ============================================ */
 #footer {
-  background-color: var(--blue-deep);
+  background-color: var(--blue-navy);
   padding: 2.5rem 2rem;
   text-align: center;
 }
@@ -474,13 +484,13 @@ a {
 .footer-line {
   width: 60px;
   height: 1px;
-  background: var(--cream-dim);
+  background: rgba(250, 248, 243, 0.4);
   margin: 0 auto 1.5rem;
 }
 
 .footer-text {
   font-size: 0.85rem;
-  color: var(--cream-dim);
+  color: rgba(250, 248, 243, 0.65);
   font-weight: 300;
   letter-spacing: 0.5px;
 }

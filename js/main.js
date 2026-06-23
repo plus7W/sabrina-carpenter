@@ -68,19 +68,19 @@
   Particle.prototype.reset = function (initial) {
     this.x = Math.random() * width;
     this.y = initial ? Math.random() * height : height + 10;
-    this.size = Math.random() * 2.5 + 0.8;
+    this.size = Math.random() * 3 + 1;
     this.speedY = Math.random() * 0.3 + 0.15;
     this.speedX = (Math.random() - 0.5) * 0.3;
-    this.opacity = Math.random() * 0.5 + 0.15;
+    this.opacity = Math.random() * 0.45 + 0.2;
     this.flickerSpeed = Math.random() * 0.02 + 0.005;
     this.flickerOffset = Math.random() * Math.PI * 2;
-    this.goldenHue = Math.random() * 15 + 35; // 35-50: warm gold hue range
+    this.goldenHue = Math.random() * 15 + 35; // warm gold — pops on powder blue
   };
 
   Particle.prototype.update = function () {
     this.y -= this.speedY;
     this.x += this.speedX + Math.sin(this.y * 0.01 + this.flickerOffset) * 0.1;
-    this.opacity = 0.15 + Math.abs(Math.sin(Date.now() * this.flickerSpeed + this.flickerOffset)) * 0.45;
+    this.opacity = 0.2 + Math.abs(Math.sin(Date.now() * this.flickerSpeed + this.flickerOffset)) * 0.55;
 
     if (this.y < -10 || this.x < -10 || this.x > width + 10) {
       this.reset(false);
