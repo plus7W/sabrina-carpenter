@@ -2,3 +2,615 @@
    Sabrina Carpenter Fan Page
    Vintage Hollywood Glamour — Blue & Gold
    ============================================ */
+
+/* --- CSS Custom Properties --- */
+:root {
+  --blue-deep: #0f1a3a;
+  --blue-navy: #16234a;
+  --blue-mid: #1c3060;
+  --gold: #c9a96e;
+  --gold-glow: rgba(201, 169, 110, 0.3);
+  --gold-soft: rgba(201, 169, 110, 0.12);
+  --cream: #f5f0e8;
+  --cream-muted: #c5bfb5;
+  --cream-dim: rgba(245, 240, 232, 0.6);
+  --font-heading: 'Playfair Display', 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --max-width: 1200px;
+  --section-padding: 6rem 2rem;
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Base --- */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--blue-deep);
+  color: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Section Titles --- */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 600;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 1px;
+}
+
+/* --- Scroll Reveal Utility --- */
+.reveal-left,
+.reveal-right,
+.reveal-up {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-up.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.reveal-left  { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal-up    { transform: translateY(40px); }
+
+/* ============================================
+   Hero Section
+   ============================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 50%, var(--blue-mid) 0%, var(--blue-deep) 70%);
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: var(--max-width);
+  width: 100%;
+  padding: 2rem;
+}
+
+.hero-text {
+  flex: 1 1 50%;
+}
+
+.hero-name {
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.hero-tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--gold);
+  opacity: 0.85;
+  letter-spacing: 3px;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+  opacity: 0.6;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--cream-muted);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Hero photo */
+.hero-image {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo-frame {
+  position: relative;
+  transform: rotate(2deg);
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  box-shadow:
+    0 0 30px var(--gold-glow),
+    0 20px 60px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.hero-photo-frame:hover {
+  transform: rotate(1deg) scale(1.02);
+  box-shadow:
+    0 0 50px var(--gold-glow),
+    0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: brightness(1.05) contrast(1.05);
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.scroll-arrow {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--gold);
+  animation: bounce 2s ease-in-out infinite;
+  opacity: 0.7;
+  cursor: default;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* ============================================
+   About Section
+   ============================================ */
+#about {
+  background-color: var(--blue-navy);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.008) 2px,
+      rgba(255, 255, 255, 0.008) 4px
+    );
+  padding: var(--section-padding);
+}
+
+.about-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+.about-image {
+  flex: 0 0 auto;
+}
+
+.polaroid-frame {
+  background: #faf8f3;
+  padding: 14px 14px 50px 14px;
+  border-radius: 3px;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    0 12px 40px rgba(0, 0, 0, 0.2);
+  transform: rotate(-2deg);
+  transition: transform 0.4s ease;
+  max-width: 320px;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.polaroid-caption {
+  display: block;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+.about-text {
+  flex: 1 1 auto;
+}
+
+.about-text .section-title {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.about-paragraph {
+  font-size: 1.05rem;
+  color: var(--cream-muted);
+  margin-bottom: 1.2rem;
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+.about-paragraph em {
+  font-style: italic;
+  color: var(--cream);
+}
+
+.about-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Music Section
+   ============================================ */
+#music {
+  background-color: var(--blue-deep);
+  padding: var(--section-padding);
+}
+
+.music-heading {
+  margin-bottom: 3.5rem;
+}
+
+.album-grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.album-card {
+  background: var(--blue-navy);
+  border-radius: 6px;
+  padding: 1.5rem;
+  border: 1px solid transparent;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  cursor: default;
+}
+
+.album-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow:
+    0 0 25px var(--gold-glow),
+    0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.album-cover-wrapper {
+  position: relative;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.album-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.album-card:hover .album-cover {
+  transform: scale(1.05);
+}
+
+/* Vinyl disc overlay */
+.vinyl-disc {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    #222 0%,
+    #222 10%,
+    #c9a96e 10.5%,
+    #c9a96e 12%,
+    #1a1a1a 12.5%,
+    #1a1a1a 30%,
+    #333 30.5%,
+    #1a1a1a 31%,
+    #1a1a1a 50%,
+    #2a2a2a 50.5%,
+    #1a1a1a 51%
+  );
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.album-card:hover .vinyl-disc {
+  opacity: 0.75;
+  transform: rotate(30deg);
+}
+
+.album-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+
+.album-year {
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+
+/* ============================================
+   Connect Section
+   ============================================ */
+#connect {
+  background-color: var(--blue-navy);
+  padding: var(--section-padding);
+}
+
+.connect-heading {
+  margin-bottom: 2.5rem;
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.social-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  color: var(--cream-muted);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.social-badge:hover {
+  transform: scale(1.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 20px var(--gold-glow);
+  color: var(--gold);
+  background-color: var(--gold-soft);
+}
+
+.social-icon {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+#footer {
+  background-color: var(--blue-deep);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.footer-line {
+  width: 60px;
+  height: 1px;
+  background: var(--cream-dim);
+  margin: 0 auto 1.5rem;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.footer-heart {
+  color: #e0556a;
+}
+
+/* ============================================
+   Responsive — Tablet (768px – 1023px)
+   ============================================ */
+@media (max-width: 1023px) {
+  :root {
+    --section-padding: 4rem 1.5rem;
+  }
+
+  .hero-container {
+    gap: 2rem;
+  }
+
+  .about-container {
+    gap: 3rem;
+  }
+
+  .album-grid {
+    gap: 1.5rem;
+  }
+}
+
+/* ============================================
+   Responsive — Mobile (< 768px)
+   ============================================ */
+@media (max-width: 767px) {
+  :root {
+    --section-padding: 3rem 1.2rem;
+  }
+
+  /* Hero: stack vertically */
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-divider {
+    margin: 1.2rem auto;
+  }
+
+  .hero-photo {
+    max-width: 280px;
+  }
+
+  .hero-photo-frame {
+    transform: rotate(1deg);
+  }
+
+  /* About: single column */
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text .section-title {
+    text-align: center;
+  }
+
+  .polaroid-frame {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  /* Music: stack cards */
+  .album-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+  }
+
+  /* Connect: tighter icons */
+  .social-row {
+    gap: 1rem;
+  }
+
+  .social-badge {
+    width: 52px;
+    height: 52px;
+  }
+
+  .social-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-arrow {
+    animation: none;
+  }
+
+  .reveal-left,
+  .reveal-right,
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .album-card,
+  .album-cover,
+  .vinyl-disc,
+  .hero-photo-frame,
+  .polaroid-frame,
+  .social-badge {
+    transition: none;
+  }
+
+  .album-card:hover .album-cover,
+  .album-card:hover .vinyl-disc,
+  .album-card:hover {
+    transform: none;
+  }
+
+  .social-badge:hover {
+    transform: none;
+  }
+}
